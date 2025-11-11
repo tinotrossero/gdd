@@ -1,0 +1,137 @@
+@startuml
+
+' === DIMENSIONES ===
+
+entity BI_D_ModeloSillon {
+  - ModeloSillon_Id
+  --
+  + ModeloSillon_Descripcion
+}
+
+entity BI_D_Rango_Etario {
+  - RangoEtario_Id
+  --
+  + RangoEtario_Descripcion
+}
+
+entity BI_D_Sucursal {
+  - Sucursal_Id
+  --
+  + Sucursal_Ubicacion
+}
+
+entity BI_D_Tiempo {
+  - Tiempo_Id
+  --
+  + Tiempo_Mes
+  + Tiempo_Cuatrimestre
+  + Tiempo_Anio
+}
+
+entity BI_D_TipoMaterial {
+  - TipoMaterial_Id
+  --
+  + TipoMaterial_Descripcion
+}
+
+entity BI_D_TurnosVentas {
+  - TurnoVentas_Id
+  --
+  + TurnoVentas_Descripcion
+}
+entity BI_D_EstadoPedido {
+  - EstadoPedido_Id
+  --
+  + EstadoPedido_Descripcion
+}
+
+entity BI_D_Ubicacion {
+  - Ubicacion_Id
+  --
+  + Ubicacion_ProvinciaId
+  + Ubicacion_Provincia
+  + Ubicacion_LocalidadId
+  + Ubicacion_Localidad
+}
+
+entity BI_D_Cliente {
+  - Cliente_Id
+  --
+  + Cliente_Rango_Etario
+  + Cliente_Ubicacion
+}
+
+
+
+' === HECHOS ===
+entity BI_F_Ventas {
+   - Venta_Sucursal <<FK>>
+   - Venta_Cliente <<FK>>
+   - Venta_Tiempo <<FK>>
+   - Venta_ModeloSillon <<FK>>
+--
+  + Venta_Factura_Cantidad
+  + Venta_Factura_Monto
+  + Venta_Tiempo_Promedio
+}
+
+
+entity BI_F_Pedido {
+  - Pedido_Turno <<FK>>
+  - Pedido_Sucursal <<FK>>
+  - Pedido_Tiempo <<FK>>
+  - Pedido_EstadoPedido <<FK>>
+  --
+  + Pedido_Cantidad
+
+}
+
+entity BI_F_Compras {
+  - Compra_Tiempo <<FK>>
+  - Compra_TipoMaterial <<FK>>
+  - Compra_Sucursal <<FK>>
+  --
+  + Compra_Monto
+  + Compra_Cantidad
+}
+
+entity BI_F_Envios {
+   - Envio_Ubicacion <<FK>>
+   - Envio_Cliente <<FK>>
+   - Envio_Tiempo <<FK>>
+  --
+   + Envio_Cantidad
+   + Envio_Cantidad_Cumplidos
+   + Envio_Total
+}
+
+
+
+BI_D_Ubicacion ||-|{ BI_D_Cliente
+BI_D_Cliente }|-|| BI_D_Rango_Etario
+BI_D_Ubicacion ||-|{ BI_D_Sucursal
+
+
+BI_D_TipoMaterial ||-|{ BI_F_Compras
+BI_D_Sucursal ||-|{ BI_F_Compras
+BI_D_Tiempo ||-|{ BI_F_Compras
+
+
+BI_D_Cliente ||-o{ BI_F_Envios
+BI_D_Tiempo ||-|{ BI_F_Envios
+BI_D_Ubicacion ||-|{ BI_F_Envios
+
+
+BI_D_TurnosVentas ||-|{ BI_F_Pedido
+BI_D_Tiempo ||-|{ BI_F_Pedido
+BI_D_Sucursal ||-|{ BI_F_Pedido
+BI_D_EstadoPedido ||-|{ BI_F_Pedido
+
+
+BI_D_Tiempo ||-|{ BI_F_Ventas
+BI_D_ModeloSillon ||-|{ BI_F_Ventas
+BI_D_Cliente ||-|{ BI_F_Ventas
+BI_D_Sucursal ||-|{ BI_F_Ventas
+
+
+@enduml
